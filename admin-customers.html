@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Customers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <button class="back-btn" onclick="history.back()">← Back</button>
+    <h2>All Customers</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th></tr>
+      </thead>
+      <tbody id="customersTable"></tbody>
+    </table>
+    <button class="next-btn" onclick="location.href='admin-orders.html'">View Orders →</button>
+  </div>
+
+  <script>
+    let defaultCustomers = [
+      {id: 1, name: "Alice", email: "alice@email.com", phone: "9991112222"},
+      {id: 2, name: "Bob", email: "bob@email.com", phone: "8881112222"},
+      {id: 3, name: "Charlie", email: "charlie@email.com", phone: "7771112222"}
+    ];
+
+    let customers = JSON.parse(localStorage.getItem("customers")) || defaultCustomers;
+
+    let tbody = document.getElementById("customersTable");
+    customers.forEach(c => {
+      let tr = document.createElement("tr");
+      tr.innerHTML = `<td>${c.id}</td><td>${c.name}</td><td>${c.email}</td><td>${c.phone}</td>`;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>

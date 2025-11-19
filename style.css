@@ -1,0 +1,86 @@
+/* ===== Global Styling ===== */
+body {
+  background: linear-gradient(to bottom right, #f3e6ff, #ffe6f0);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #3d2e75;
+}
+.container {
+  background: white;
+  max-width: 500px;
+  width: 90%;
+  margin: 50px auto;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(214, 102, 195, 0.15);
+  text-align: center;
+}
+.container.products-container {
+  max-width: 1200px;
+}
+h2 {
+  color: #a44cff;
+  margin-bottom: 20px;
+}
+input, button, select {
+  width: 85%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+button {
+  background: #ff85c1;
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background: #e65ca0;
+}
+.next-btn, .back-btn {
+  width: auto;
+  padding: 10px 20px;
+  border-radius: 10px;
+  margin: 10px;
+}
+.back-btn {
+  background: #ff85c1;
+  position: relative;
+  left: 0;
+}
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.product {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(214, 102, 195, 0.1);
+}
+.product img {
+  width: 100%;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td {
+  border: 1px solid #ffb3da;
+  padding: 10px;
+  text-align: center;
+}
+th {
+  background: #ff85c1;
+  color: white;
+}

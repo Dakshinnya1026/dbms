@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .back-btn {
+      background: #ff85c1;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 10px;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    .back-btn:hover {
+      background: #e65ca0;
+    }
+    .container {
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Button -->
+  <button class="back-btn" onclick="history.back()">← Back</button>
+
+  <div class="container">
+    <h2>Payment Options</h2>
+    <select id="payMethod">
+      <option value="card">Credit/Debit Card</option>
+      <option value="upi">UPI</option>
+      <option value="netbanking">NetBanking</option>
+      <option value="cod">Cash on Delivery</option>
+    </select>
+
+    <div id="cardDetails">
+      <input type="text" placeholder="Card Holder Name" id="name">
+      <input type="text" placeholder="Card Number" id="card">
+      <input type="text" placeholder="Expiry MM/YY" id="expiry">
+      <input type="text" placeholder="CVV" id="cvv">
+    </div>
+
+    <button onclick="payNow()">Pay Now</button>
+  </div>
+
+  <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+
+    if (!loggedInUser) {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    }
+
+    const payMethod = document.getElementById('payMethod');
+    const cardDetails = document.getElementById('cardDetails');
+
+    payMethod.addEventListener('change', () => {
+      cardDetails.style.display = payMethod.value === 'card' ? 'block' : 'none';
+    });
+
+    function payNow() {
+      let allCarts = JSON.parse(localStorage.getItem("userCarts")) || {};
+      let cart = allCarts[loggedInUser] || [];
+
+      if (cart.length === 0) {
+        alert("Cart is empty! Cannot pay.");
+        return;
+      }
+
+      // Save order for that user
+      let allOrders = JSON.parse(localStorage.getItem("userOrders")) || {};
+      if (!allOrders[loggedInUser]) {
+        allOrders[loggedInUser] = [];
+      }
+      allOrders[loggedInUser].push({
+        items: cart,
+        paymentMethod: payMethod.value,
+        date: new Date().toLocaleString()
+      });
+
+      localStorage.setItem("userOrders", JSON.stringify(allOrders));
+
+      // Clear cart after payment
+      allCarts[loggedInUser] = [];
+      localStorage.setItem("userCarts", JSON.stringify(allCarts));
+
+      alert("✅ Payment Successful via " + payMethod.value.toUpperCase());
+      window.location.href = "products.html"; // redirect to products/home page
+    }
+  </script>
+</body>
+</html>

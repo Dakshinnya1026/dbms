@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <input type="email" placeholder="Email" id="email" required>
+    <input type="password" placeholder="Password" id="password" required>
+    <div style="margin:10px 0;">
+      <input type="checkbox" id="isAdmin"> <label for="isAdmin">Login as Admin</label>
+    </div>
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const isAdmin = document.getElementById('isAdmin').checked;
+
+      if(isAdmin){
+        // Admin credentials
+        if(email === "admin@example.com" && password === "admin123"){
+          alert("Admin login successful!");
+          window.location.href = "admin-customers.html";
+        } else {
+          alert("Invalid admin credentials!");
+        }
+      } else {
+        if(email !== "" && password !== ""){
+          // Save logged-in customer's email
+          localStorage.setItem('currentUserEmail', email);
+
+          alert("Customer login successful!");
+          window.location.href = "products.html";
+        } else {
+          alert("Please enter valid customer credentials!");
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+

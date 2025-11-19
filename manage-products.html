@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Products | Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Manage Products</h2>
+    <form id="productForm" onsubmit="return addProduct()">
+      <input type="text" id="pname" placeholder="Product Name" required>
+      <input type="number" id="pprice" placeholder="Price" required>
+      <input type="number" id="pstock" placeholder="Stock Quantity" required>
+      <button type="submit">Add Product</button>
+    </form>
+  </div>
+
+  <div class="product-container" id="productList"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

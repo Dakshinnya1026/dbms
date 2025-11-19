@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container products-container">
+    <h2>Available Products</h2>
+    <div class="product-container" id="shopProducts"></div>
+
+    <!-- Buttons in a row -->
+    <div class="button-row">
+      <button class="back-btn" onclick="history.back()">← Back</button>
+      <button class="next-btn" onclick="location.href='cart.html'">Go to Cart →</button>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Get the logged-in user's email
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (!loggedInUser) {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    }
+
+    const products = [
+      {name:'Laptop',price:55000,img:'images/download.jpg'},
+      {name:'Headphones',price:2000,img:'images/headphones.jpg'},
+      {name:'Smartphone',price:18000,img:'images/phone.jpg'},
+      {name:'Shoes',price:1200,img:'images/shoes.jpg'},
+      {name:'Watch',price:3500,img:'images/watch.jpg'},
+      {name:'Bag',price:1800,img:'images/bag.jpg'},
+      {name:'Camera',price:22000,img:'images/camera.jpg'},
+      {name:'Sunglasses',price:900,img:'images/sunglass.jpg'},
+      {name:'T-shirt',price:600,img:'images/t-shirt.jpg'},
+      {name:'Sneakers',price:1500,img:'images/sneakers.jpg'}
+    ];
+
+    const shopDiv = document.getElementById('shopProducts');
+
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product';
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>Price: ₹${p.price}</p>
+        <button onclick="addToCart('${p.name}',${p.price},'${p.img}')">Add to Cart</button>
+      `;
+      shopDiv.appendChild(card);
+    });
+
+    // ✅ Save cart based on user email
+    function addToCart(name, price, img) {
+      let allCarts = JSON.parse(localStorage.getItem("userCarts")) || {};
+      
+      if (!allCarts[loggedInUser]) {
+        allCarts[loggedInUser] = [];
+      }
+
+      allCarts[loggedInUser].push({ name, price, img });
+      localStorage.setItem("userCarts", JSON.stringify(allCarts));
+      alert(name + " added to cart!");
+    }
+  </script>
+</body>
+</html>

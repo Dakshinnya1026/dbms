@@ -1,0 +1,71 @@
+7<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Customers & Orders</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Back Button Styling */
+    .back-btn {
+      background: #ff85c1;       /* Pink theme same as other buttons */
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 10px;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .back-btn:hover {
+      background: #e65ca0;       /* Hover effect */
+    }
+
+    /* Add top margin to content so it doesn't overlap back button */
+    body > h2, table {
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Button -->
+  <button class="back-btn" onclick="history.back()">← Back</button>
+
+  <h2>All Customers</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="customerTableBody"></tbody>
+  </table>
+
+  <h2>Order Details</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer Name</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="orderTableBody">
+      <tr><td colspan="5">Select a customer to view orders</td></tr>
+    </tbody>
+  </table>
+
+  <script src="orders.js"></script>
+</body>
+</html>

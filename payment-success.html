@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Success</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 100px;
+    }
+    .success {
+      font-size: 24px;
+      color: green;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #ff85c1;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #e65ca0;
+    }
+  </style>
+</head>
+<body>
+  <div class="success" id="message"></div>
+  <button onclick="window.location.href='products.html'">Go to Products</button>
+
+  <script>
+    const msg = localStorage.getItem('paymentSuccess');
+    document.getElementById('message').textContent = msg || "Payment Completed!";
+    localStorage.removeItem('paymentSuccess'); // clear after display
+  </script>
+</body>
+</html>

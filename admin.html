@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>All Orders</h2>
+<div id="ordersContainer" class="product-container"></div>
+
+<script>
+function loadOrders(){
+  const ordersDiv = document.getElementById('ordersContainer');
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+  if(orders.length === 0){
+    ordersDiv.innerHTML = "<p>No orders yet.</p>";
+    return;
+  }
+
+  ordersDiv.innerHTML = '';
+  orders.forEach((order, idx) => {
+    const div = document.createElement('div');
+    div.className = 'product';
+    div.innerHTML = `<h4>Order ${idx+1} - ${order.date}</h4>`;
+    order.items.forEach(item => {
+      div.innerHTML += `
+        <p>${item.name} - ₹${item.price}</p>
+        <img src="${item.img}" width="80" />
+      `;
+    });
+    ordersDiv.appendChild(div);
+  });
+}
+
+window.onload = loadOrders;
+</script>
+</body>
+</html>
